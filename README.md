@@ -1,4 +1,3 @@
-# Project_Tic-Tac-Toe
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1d4ed8,100:06b6d4&height=160&section=header&text=Tic-Tac-Toe%20(X-O)%20%E2%80%A2%20C%2B%2B17&fontSize=34&fontColor=ffffff&animation=twinkling" alt="Tic-Tac-Toe C++17 Banner" />
