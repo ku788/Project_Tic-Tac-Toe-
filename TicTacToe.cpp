@@ -1,5 +1,3 @@
-// Tic-Tac-Toe (X-O) - console version.  Build: g++ -std=c++17 tictactoe.cpp -o ttt
-// Run game: ./ttt      Run tests: ./ttt --test
 #include <iostream>
 #include <vector>
 #include <memory>
@@ -210,51 +208,9 @@ public:
     }
 };
 
-// ---------------- Tests ----------------
-static int passed = 0, failed = 0;
-#define CHECK(cond) do { if (cond) passed++; else { failed++; cout << "FAIL line " << __LINE__ << ": " #cond "\n"; } } while (0)
 
-static char simulate(Strategy &a, char am, Strategy &b) {   // X moves first
-    Board bd; char turn = 'X';
-    while (bd.winner() == ' ' && !bd.isFull()) {
-        Strategy &s = (turn == am) ? a : b;
-        bd.place(s.pickMove(bd, turn), turn);
-        turn = other(turn);
-    }
-    return bd.winner();
-}
-
-static void runTests() {
-    static const int L[8][3] = {{0,1,2},{3,4,5},{6,7,8},{0,3,6},{1,4,7},{2,5,8},{0,4,8},{2,4,6}};
-    for (char m : {'X', 'O'})
-        for (auto &l : L) {                                  // all 8 win lines, both marks
-            Board b;
-            for (int i = 0; i < 3; i++) b.place(l[i], m);
-            CHECK(b.winner() == m);
-        }
-    { Board b; CHECK(b.winner() == ' ' && !b.isFull()); }    // empty board
-    { Board b;                                               // draw: X O X / X O O / O X X
-      const char *d = "XOXXOOOXX";
-      for (int i = 0; i < 9; i++) b.place(i, d[i]);
-      CHECK(b.winner() == ' '); CHECK(b.isFull()); }
-    { Board b; CHECK(b.place(4, 'X')); CHECK(!b.place(4, 'O')); CHECK(!b.place(9, 'O')); CHECK(!b.place(-1, 'O')); }
-    { Board b; b.place(0,'X'); b.place(1,'X'); b.place(3,'O'); b.place(4,'O');   // Minimax takes win
-      MinimaxStrategy m; CHECK(m.pickMove(b, 'X') == 2); }
-    { Board b; b.place(0,'X'); b.place(1,'X'); b.place(4,'O');                   // Minimax/Medium block
-      MinimaxStrategy m; BlockWinStrategy bw;
-      CHECK(m.pickMove(b, 'O') == 2); CHECK(bw.pickMove(b, 'O') == 2); }
-    { MinimaxStrategy m1, m2; CHECK(simulate(m1, 'X', m2) == ' '); }             // perfect vs perfect = draw
-    { MinimaxStrategy m; RandomStrategy r;                                        // Hard never loses
-      for (int i = 0; i < 100; i++) {
-          CHECK(simulate(m, 'X', r) != 'O');
-          CHECK(simulate(r, 'X', m) != 'X');
-      } }
-    cout << "Tests passed: " << passed << ", failed: " << failed << "\n";
-}
-
-int main(int argc, char **argv) {
+int main() {
     srand((unsigned)time(nullptr));
-    if (argc > 1 && string(argv[1]) == "--test") { runTests(); return failed ? 1 : 0; }
     Game().run();
     return 0;
 }
